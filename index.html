@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mei Hung | Software Engineer bridging technology and business</title>
+<meta name="description" content="Software Engineer bridging technology and business. Full stack developer, Rice MEML '27. Turning messy processes into software people actually use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#C2562F; --terra-dk:#9A4122; --sand:#D8CFC0; --sand-lt:#ECE6DB;
+    --mustard:#F2C35E; --paper:#F8F5EF; --ink:#2A2420; --muted:#6B6158;
+    --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(248,245,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--sand-lt)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand i{width:14px;height:14px;background:var(--terra);clip-path:polygon(0 0,100% 0,50% 100%)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}
+  nav ul a:hover{color:var(--terra)}
+
+  /* hero */
+  .hero{padding:80px 0 24px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dk);background:#F6E3C2;padding:6px 14px;border-radius:99px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,76px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 20px;max-width:900px}
+  h1 em{font-style:normal;color:var(--terra)}
+  .hero-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
+  .portrait{position:relative;justify-self:end;text-align:center}
+  .portrait::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:var(--mustard);top:14px;left:18px}
+  .portrait img{position:relative;display:block;width:320px;height:320px;border-radius:50%;object-fit:cover;object-position:50% 84%;border:8px solid var(--paper)}
+  .portrait figcaption{position:relative;display:inline-block;margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-dk);background:#F6E3C2;padding:6px 14px;border-radius:99px}
+  .lede{font-size:20px;color:var(--muted);max-width:660px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--terra);color:#fff}
+  .btn.ghost{border:1.5px solid var(--ink)}
+
+  /* ridge chart */
+  .climb{margin-top:56px}
+  .climb-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .climb-head h2{font-family:var(--serif);font-size:24px}
+  .climb-head span{font-size:14px;color:var(--muted)}
+  svg.ridge{width:100%;height:auto;display:block}
+  .peak{cursor:pointer;outline:none}
+  .peak circle.dot{fill:var(--paper);stroke:var(--ink);stroke-width:2.5;transition:r .2s}
+  .peak:hover circle.dot,.peak:focus circle.dot,.peak.on circle.dot{r:11;fill:var(--mustard)}
+  .peak text{font:600 15px var(--sans);fill:var(--ink)}
+  .next-cap{animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.45}}
+  .story{display:grid;grid-template-columns:140px 1fr;gap:24px;background:#fff;border-left:6px solid var(--terra);border-radius:0 16px 16px 0;padding:24px 28px;margin-top:-6px;box-shadow:0 10px 30px rgba(42,36,32,.06);min-height:120px}
+  .story .yr{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--terra);line-height:1}
+  .story .yr small{display:block;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .story h3{font-family:var(--serif);font-size:22px;margin-bottom:6px}
+  .story p{color:var(--muted)}
+
+  /* sections */
+  section{padding:96px 0}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+  h2.title{font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.15;margin:10px 0 18px;max-width:760px}
+  .sub{color:var(--muted);max-width:680px;font-size:18px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .stat{background:#fff;border-radius:18px;padding:26px;border-top:5px solid var(--mustard)}
+  .stat:nth-child(2n){border-top-color:var(--terra)}
+  .stat b{display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--ink)}
+  .stat span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+
+  /* work */
+  .band{background:var(--sand-lt)}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
+  .card{background:#fff;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(42,36,32,.08)}
+  .chip{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:#F6E3C2;color:var(--terra-dk)}
+  .card.wide{grid-column:1/-1}
+  .chip.live{background:var(--terra);color:#fff}
+  .card h3{font-family:var(--serif);font-size:24px;line-height:1.2}
+  .psr{display:grid;grid-template-columns:78px 1fr;gap:6px 12px;font-size:15px}
+  .psr dt{font-weight:600;color:var(--terra-dk)}
+  .psr dd{color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+  .tags li{list-style:none;font-size:13px;padding:4px 10px;border:1px solid var(--sand);border-radius:8px;color:var(--muted)}
+
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .tab-btn{font-size:14px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:10px;background:var(--terra);color:#fff;transition:background .15s}
+  .tab-btn:hover{background:var(--terra-dk)}
+  .tab-btn.ghost{background:transparent;color:var(--terra-dk);border:1.5px solid var(--terra)}
+  .tab-btn.ghost:hover{background:#F6E3C2}
+  /* approach */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;counter-reset:s}
+  .step{padding-top:22px;border-top:2px solid var(--ink)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:15px;color:var(--terra);font-weight:700}
+  .step h3{font-family:var(--serif);font-size:22px;margin:8px 0 6px}
+  .step p{color:var(--muted)}
+
+  /* toolkit + education */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px}
+  .tool h3,.edu h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .tool .row{margin-bottom:20px}
+  .tool .row b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:8px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pills span{background:#fff;padding:6px 14px;border-radius:99px;font-size:14px;border:1px solid var(--sand)}
+  .pills span.learn{border-style:dashed;border-color:var(--terra);color:var(--terra-dk)}
+  .edu ol{list-style:none;border-left:2px solid var(--sand);padding-left:22px}
+  .edu li{position:relative;margin-bottom:22px}
+  .edu li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;background:var(--mustard);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .edu li b{display:block;font-family:var(--serif);font-size:18px}
+  .edu li span{color:var(--muted);font-size:15px}
+
+  /* footer */
+  footer{background:var(--terra);color:#fff;position:relative;overflow:hidden;padding:110px 0 60px}
+  footer svg{position:absolute;top:0;left:0;width:100%;height:70px}
+  footer h2{font-family:var(--serif);font-size:clamp(30px,4vw,46px);max-width:700px;line-height:1.15}
+  footer p{opacity:.85;margin:14px 0 30px;max-width:560px}
+  footer .btn.primary{background:var(--mustard);color:var(--ink)}
+  footer .btn.ghost{border-color:#fff;color:#fff}
+  footer small{display:block;margin-top:60px;opacity:.7;font-size:13px}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    nav ul{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .portrait{justify-self:center;order:-1}
+    .portrait::before,.portrait img{width:220px;height:220px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cards,.steps,.two{grid-template-columns:1fr}
+    .story{grid-template-columns:1fr;gap:10px}
+    section{padding:72px 0}
+    .peak text{font-size:34px}
+    .peak circle.dot{r:12}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i></i>Mei Hung</a>
+  <ul>
+    <li><a href="#climb">Story</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#toolkit">Toolkit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-grid"><div>
+  <span class="eyebrow">Software Engineer &middot; Full Stack &middot; Rice MEML '27</span>
+  <h1>Every career pivot was a <em>data point.</em> Together they draw a climb.</h1>
+  <p class="lede">I'm Mei, a software engineer bridging technology and business. I've run a business, taught in classrooms, and now build enterprise software, so I start with the people who use a system before I write a line of code.</p>
+  <div class="cta">
+    <a class="btn primary" href="#work">See my work &rarr;</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/mei-hung-cypress" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  </div>
+  <figure class="portrait">
+    <img src="IMG_5673.jpg" alt="Portrait of Mei Hung" width="320" height="320">
+    <figcaption>Houston, TX &middot; Tech meets business</figcaption>
+  </figure>
+  </div>
+
+  <div class="climb" id="climb">
+    <div class="climb-head">
+      <h2>The climb so far</h2>
+      <span>Peaks are milestones, valleys are pivots. Tap a peak.</span>
+    </div>
+    <svg class="ridge" id="ridge" viewBox="0 0 1200 380" role="img" aria-label="Career timeline drawn as a mountain range, rising from 2004 to 2027"></svg>
+    <div class="story" id="story" aria-live="polite">
+      <div class="yr" id="s-yr"></div>
+      <div><h3 id="s-title"></h3><p id="s-text"></p></div>
+    </div>
+  </div>
+</div></header>
+
+<section><div class="wrap reveal">
+  <p class="kicker">By the numbers</p>
+  <h2 class="title">Three careers, one thread: making work easier for people.</h2>
+  <div class="stats">
+    <div class="stat"><b>4.1M</b><span>Bike-share rides cleaned in SQL and turned into a Tableau story</span></div>
+    <div class="stat"><b>3</b><span>Careers: business owner, educator, software engineer</span></div>
+    <div class="stat"><b>3<sup style="font-size:22px">rd</sup></b><span>Year building and maintaining full-stack enterprise web apps</span></div>
+    <div class="stat"><b>2027</b><span>Master of Engineering Management &amp; Leadership, Rice University</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap reveal">
+  <p class="kicker">Selected work</p>
+  <h2 class="title">Real problems, shipped solutions.</h2>
+  <p class="sub">Each project starts with a real question or a manual process, and ends with insight or software people can rely on.</p>
+  <div class="cards">
+    <article class="card wide">
+      <span class="chip live">AI &middot; In progress</span>
+      <h3>ViseMeal: meals from what's already in your kitchen</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>Meal planners assume you'll shop first. Most families just want dinner from what they already have.</dd>
+        <dt>Build</dt><dd>Tap-to-select pantry and fridge items, add cravings and a calorie target, and an AI model plans breakfast, lunch and dinner with a minimal shopping list.</dd>
+        <dt>Goal</dt><dd>Less food waste, fewer store runs, and balanced meals with enough vegetables every day.</dd>
+      </dl>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>Supabase</li><li>Claude API</li></ul>
+    </article>
+    <article class="card">
+      <span class="chip">Data storytelling</span>
+      <h3>Cyclistic: how casual riders and members ride differently</h3>
+      <dl class="psr">
+        <dt>Question</dt><dd>How can a bike-share company turn casual riders into annual members?</dd>
+        <dt>Build</dt><dd>Combined 12 months of trip data, cleaned it in SQL down to 4.1 million usable rides, and built an interactive Tableau dashboard.</dd>
+        <dt>Result</dt><dd>Clear differences by day, month and ride length, turned into targeted marketing recommendations.</dd>
+      </dl>
+      <ul class="tags"><li>SQL</li><li>Tableau</li><li>Data cleaning</li></ul>
+      <div class="links"><a class="tab-btn" href="https://public.tableau.com/app/profile/mei.hung4061/viz/CyclisticBike-ShareAnalysis_16874458247020/CyclisticBike-ShareAnalysis" target="_blank" rel="noopener">View Tableau dashboard &#8599;</a><a class="tab-btn ghost" href="https://github.com/MeiTheAnalyst/Cyclistic-Analysis-" target="_blank" rel="noopener">View SQL code &#8599;</a></div>
+    </article>
+    <article class="card">
+      <span class="chip">Data analysis</span>
+      <h3>Bellabeat: what smart-device data reveals about daily habits</h3>
+      <dl class="psr">
+        <dt>Question</dt><dd>How do people really use their fitness trackers, and how can a wellness brand turn that into growth?</dd>
+        <dt>Build</dt><dd>Cleaned, shaped and analyzed 5,000+ rows of Fitbit smart-device data in R, then visualized the usage patterns.</dd>
+        <dt>Result</dt><dd>Data-backed marketing recommendations to guide Bellabeat's strategy.</dd>
+      </dl>
+      <ul class="tags"><li>R</li><li>Data cleaning</li><li>Data visualization</li></ul>
+      <div class="links"><a class="tab-btn" href="https://www.kaggle.com/meihung/case-study-bellabeat" target="_blank" rel="noopener">View Kaggle notebook &#8599;</a></div>
+    </article>
+    <article class="card">
+      <span class="chip">Automation</span>
+      <h3>Exam score import service</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>Student scores were loaded into the student information system by hand.</dd>
+        <dt>Build</dt><dd>A Windows service that picks up score files, runs validation checks, and imports the data on schedule.</dd>
+        <dt>Result</dt><dd>A repetitive manual task became a hands-off, auditable process.</dd>
+      </dl>
+      <ul class="tags"><li>C#</li><li>.NET</li><li>Windows Service</li><li>SQL Server</li></ul>
+    </article>
+    <article class="card">
+      <span class="chip">Web app</span>
+      <h3>Background check portal</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>Background check requests and statuses lived in scattered emails and spreadsheets.</dd>
+        <dt>Build</dt><dd>A secure web portal to submit, track, and review checks in one place, improved release by release from user feedback.</dd>
+        <dt>Result</dt><dd>One source of truth for HR and hiring teams.</dd>
+      </dl>
+      <ul class="tags"><li>ASP.NET</li><li>C#</li><li>SQL Server</li></ul>
+    </article>
+    <article class="card wide">
+      <span class="chip">Data integration</span>
+      <h3>Staff data sync and workflow re-engineering</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>Certification records and staff transfer requests moved between systems by hand, with many touchpoints.</dd>
+        <dt>Build</dt><dd>Automated data syncing, a bulk account deactivation tool, and a redesigned transfer workflow.</dd>
+        <dt>Result</dt><dd>Fewer handoffs, cleaner data, and faster turnaround for HR.</dd>
+      </dl>
+      <ul class="tags"><li>C#</li><li>ASP.NET</li><li>SQL</li><li>Process design</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="approach"><div class="wrap reveal">
+  <p class="kicker">How I work</p>
+  <h2 class="title">Listen first. Then build only what solves the problem.</h2>
+  <div class="steps">
+    <div class="step"><h3>Listen</h3><p>Sit with the people doing the work. Map the real process, not the one on paper.</p></div>
+    <div class="step"><h3>Simplify</h3><p>Cut steps before automating them. The best code is often the code you don't need.</p></div>
+    <div class="step"><h3>Ship &amp; improve</h3><p>Release small, gather feedback, and iterate. Agile where it fits, structured where it must be.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="toolkit"><div class="wrap reveal">
+  <p class="kicker">Toolkit &amp; learning</p>
+  <h2 class="title">Grounded in .NET, growing into AI.</h2>
+  <div class="two">
+    <div class="tool">
+      <h3>Toolkit</h3>
+      <div class="row"><b>Languages</b><div class="pills"><span>C#</span><span>Python</span><span>R</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div>
+      <div class="row"><b>Frameworks &amp; data</b><div class="pills"><span>ASP.NET</span><span>React</span><span>FastAPI</span><span>SQL Server</span><span>Supabase</span><span>Tableau</span></div></div>
+      <div class="row"><b>Practice</b><div class="pills"><span>Agile</span><span>Systems engineering</span><span>Project management</span><span>Product management</span></div></div>
+      <div class="row"><b>Learning now</b><div class="pills"><span class="learn">AI agents</span><span class="learn">RAG</span><span class="learn">LLM evals</span><span class="learn">AWS</span></div></div>
+    </div>
+    <div class="edu">
+      <h3>Education &amp; certifications</h3>
+      <ol>
+        <li><b>M.Eng. Management &amp; Leadership</b><span>Rice University &middot; expected May 2027</span></li>
+        <li><b>Engineering Project Management</b><span>Rice University &middot; 2025</span></li>
+        <li><b>Google Data Analytics Certificate</b><span>Coursera &middot; 2022</span></li>
+        <li><b>B.S. Computer Science</b><span>Taiwan &middot; 2008</span></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<footer id="contact">
+  <svg viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#ECE6DB" points="0,0 1200,0 1200,10 1040,52 900,18 760,58 600,14 430,50 300,20 150,56 0,22"/></svg>
+  <div class="wrap">
+    <h2>Have a messy process that needs a clean solution?</h2>
+    <p>I love turning complicated work into simple, reliable tools. Always happy to connect, compare notes, and trade ideas.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/mei-hung-cypress" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/MeiTheAnalyst" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://visedata.com" target="_blank" rel="noopener">VISE &middot; visedata.com</a>
+    </div>
+    <small>&copy; 2026 Mei Hung &middot; Houston, TX</small>
+  </div>
+</footer>
+
+<script>
+// Career milestones: one entry per peak (h = height of the peak, 0 to 1)
+const milestones = [
+  {yr:'2008', tag:'Foundation', title:'Computer science degree, Taiwan', text:'Learned to think in systems, plus a hands-on internship at ASUS.', h:.30},
+  {yr:'2009', tag:'Pivot', title:'A new country, a new start', text:'Moved to the U.S. and rebuilt my career in a new language and culture.', h:.38},
+  {yr:'Owner', tag:'Operations', title:'Co-founded and ran a dental practice', text:'Handled operations, people and finances, and learned what a business truly needs from its software.', h:.47},
+  {yr:'Teacher', tag:'Education', title:'Stepped into the classroom', text:'Substitute teaching taught me to explain complex things simply and to stay calm under pressure.', h:.54},
+  {yr:'2022', tag:'Data', title:'Google Data Analytics Certificate', text:'Rediscovered my love of data and started the climb back into tech, with a mentor alongside.', h:.62},
+  {yr:'2024', tag:'Engineering', title:'Software engineer, enterprise apps', text:'Building and maintaining full-stack web apps, automation services and data integrations.', h:.72},
+  {yr:'2027', tag:'Leadership', title:'Rice MEML', text:"Master of Engineering Management & Leadership: project, product and people leadership.", h:.82},
+  {yr:'Next', tag:'Next peak', title:'AI products that serve people', text:'Building ViseMeal and growing into AI solutions work where code meets the business.', h:.94, next:true}
+];
+
+const W = 1200, H = 380, base = 340, peakTop = 40;
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('ridge');
+const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+// Peak coordinates
+const gap = (W - 120) / (milestones.length - 1);
+const pts = milestones.map((m, i) => ({x: 60 + i * gap, y: base - m.h * (base - peakTop)}));
+
+// Back range (sand)
+svg.appendChild(el('polygon', {fill:'#D8CFC0', points:`0,${H} 0,250 120,150 260,215 420,95 560,170 700,60 860,140 1000,30 1120,110 1200,70 1200,${H}`}));
+
+// Front range (terracotta): peaks with a valley between each pair
+let ridge = `0,${H} 0,${pts[0].y + 70}`;
+pts.forEach((p, i) => {
+  ridge += ` ${p.x},${p.y}`;
+  if (i < pts.length - 1) {
+    const n = pts[i + 1];
+    ridge += ` ${(p.x + n.x) / 2},${Math.max(p.y, n.y) + 55}`;
+  }
+});
+ridge += ` ${W},${pts[pts.length - 1].y + 60} ${W},${H}`;
+svg.appendChild(el('polygon', {fill:'#C2562F', points:ridge}));
+
+// Mustard stepped caps, like painted snowcaps
+pts.forEach((p, i) => {
+  const w = 30, d = 28;
+  const cap = `${p.x},${p.y} ${p.x + w},${p.y + d} ${p.x + w * .55},${p.y + d - 8} ${p.x + w * .2},${p.y + d + 2} ${p.x - w * .2},${p.y + d - 6} ${p.x - w * .55},${p.y + d + 1} ${p.x - w},${p.y + d}`;
+  svg.appendChild(el('polygon', {fill:'#F2C35E', points:cap, class: milestones[i].next ? 'next-cap' : ''}));
+});
+
+// Interactive markers
+pts.forEach((p, i) => {
+  const m = milestones[i];
+  const g = el('g', {class:'peak', tabindex:0, role:'button', 'aria-label': `${m.yr}: ${m.title}`});
+  g.appendChild(el('circle', {class:'dot', cx:p.x, cy:p.y - 18, r:8}));
+  const t = el('text', {x:p.x, y:p.y - 36, 'text-anchor':'middle'});
+  t.textContent = m.yr;
+  g.appendChild(t);
+  const pick = () => show(i);
+  g.addEventListener('click', pick);
+  g.addEventListener('mouseenter', pick);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  svg.appendChild(g);
+});
+
+function show(i) {
+  const m = milestones[i];
+  document.getElementById('s-yr').innerHTML = `${m.yr}<small>${m.tag}</small>`;
+  document.getElementById('s-title').textContent = m.title;
+  document.getElementById('s-text').textContent = m.text;
+  svg.querySelectorAll('.peak').forEach((g, k) => g.classList.toggle('on', k === i));
+}
+show(milestones.length - 2);
+
+// Fade sections in on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
